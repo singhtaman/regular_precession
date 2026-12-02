@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite both the software (this repository)
+  and the accompanying paper listed under preferred-citation.
+type: software
+title: "regular_precession: Regular precession gravitational waveform model"
+abstract: >-
+  Python code and Jupyter notebooks supporting a post-Newtonian gravitational
+  waveform model for regularly precessing binary black holes, directly
+  parameterized by precession amplitude and frequency. Includes mismatch and
+  SNR calculations against non-precessing template banks, Monte Carlo studies
+  over sky locations and binary orientations, and comparisons with
+  IMRPhenomXPHM.
+authors:
+  - family-names: Singh
+    given-names: Tamanjyot
+version: 1.0.0
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/singhtaman/regular_precession"
+url: "https://singhtaman.github.io/regular_precession"
+keywords:
+  - gravitational waves
+  - precession
+  - waveforms
+  - binary black holes
+  - LIGO
+preferred-citation:
+  type: article
+  title: >-
+    Detecting regular precession using a new gravitational waveform model
+    directly parameterized by both precession amplitude and frequency
+  authors:
+    - family-names: Singh
+      given-names: Tamanjyot
+    - family-names: Stoikos
+      given-names: Evangelos
+    - family-names: Ali
+      given-names: Saif
+    - family-names: Steinle
+      given-names: Nathan
+    - family-names: Kesden
+      given-names: Michael
+    - family-names: King
+      given-names: Lindsay
+  year: 2025
+  month: 9
+  journal: "arXiv e-prints"
+  identifiers:
+    - type: other
+      value: "arXiv:2509.10628"
+      description: arXiv identifier
+  doi: "10.48550/arXiv.2509.10628"
+  url: "https://arxiv.org/abs/2509.10628"

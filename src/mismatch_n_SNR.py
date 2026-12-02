@@ -8,7 +8,7 @@ import numpy as np
 from scipy.integrate import simps
 import sys
 
-from pycbc.filter import optimized_match
+from pycbc.filter import optimized_match, match
 from pycbc.types import FrequencySeries
 
 error_handler = np.seterr(invalid="raise")
@@ -93,10 +93,15 @@ def get_mismatch_rp(source, template, update_tc_phic=True):
     Template_signal = Template_init.precessing_strain(f_range, delta_f)
     
     # Calculate the match
-    match, ind, phase = optimized_match(Source_signal, Template_signal, psd, return_phase=True)
+    match1, ind, phase = optimized_match(Source_signal, Template_signal, psd, return_phase=True)
+    
+    old_match, _, _ = match(Source_signal, Template_signal, psd, return_phase=True)
+    
+    if old_match > match1:
+        match1 = old_match
     
     # Mismatch
-    mismatch = 1 - match
+    mismatch = 1 - match1
     
     if update_tc_phic:
         template['phi_c'] = phase

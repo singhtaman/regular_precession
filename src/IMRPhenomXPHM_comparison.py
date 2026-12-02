@@ -11,10 +11,9 @@ from lalsimulation import gwsignal
 # Import astropy and gwpy 
 import astropy.units as u
 
-# pycbc has a number of very useful functions and wrappers 
+# pycbc has a number of very useful functions and wrappers - used internally - can delete here if not needed
 from pycbc import waveform
 
-from scipy.interpolate import InterpolatedUnivariateSpline as ius
 from scipy.interpolate import interp1d
 
 import sys
@@ -251,8 +250,11 @@ def get_phi_ref_IMRPhenomXPHM(params):
     
     reference_phase = reference_phase % (2 * np.pi)  # Ensure the phase is in the range [0, 2*pi)
     reference_phase = np.array(reference_phase)  # Convert to numpy array if it's not already
-
-    return reference_phase[0] # Return the first element if it's an array, otherwise return the value
+    
+    if reference_phase.ndim > 0 and reference_phase.size > 1:
+        return reference_phase[0]  # Return the first element if it's an array
+    else:
+        return reference_phase  # Return the value if it's a scalar
 
 def cartesian_spin_components_IMRPhenomXPHM(params):
     """
@@ -318,16 +320,22 @@ def get_theta_Omega_tilde(theta1, theta2, deltaphi, q, chi1, chi2, r):
     tuple: A tuple containing theta_tilde and Omega_tilde.
     """
     
+    if chi1 == 0 and chi2 == 0:
+        return 0.0, 0.0
+    
     chieff =  precession.eval_chieff(theta1, theta2, q, chi1, chi2)
 
     #calculate asymptotic angular momentum kappa
     kappa = (chi1 * np.cos(theta1) + q**2 * chi2 * np.cos(theta2) )/(1+q)**2 + \
             (chi1**2 + q**4 *chi2**2 + 2*chi1*chi2*q**2 * (np.cos(theta1)*np.cos(theta2) + np.cos(deltaphi)*np.sin(theta1)*np.sin(theta2))) / (2*q*(1+q)**2*r**(1/2))
             
-            
-    bracket_theta = precession.eval_bracket_theta(kappa, r, chieff, q, chi1, chi2)
-    bracket_omega = precession.eval_bracket_omega(kappa, r, chieff, q, chi1, chi2)
-    
+    try:
+        bracket_theta = precession.eval_bracket_theta(kappa, r, chieff, q, chi1, chi2)
+        bracket_omega = precession.eval_bracket_omega(kappa, r, chieff, q, chi1, chi2)
+    except:
+        bracket_theta = 0.0
+        bracket_omega = 0.0
+
     new_bracket_theta = bracket_theta * ((r/6.0)**(1.0/2.0)) * 10
     new_bracket_omega = bracket_omega * ((r/6.0)**(5.0/2.0))/(1000*solar_mass)
     
@@ -343,8 +351,12 @@ def get_IMRPhenomXPHM_dict_from_RP_params(rp_params, chi_1, chi_2, theta1, theta
     
     total_mass = (rp_params['eta']**(-0.6))*rp_params['mcz']
     
-    theta_tilde_new, omega_tilde_new = get_theta_Omega_tilde(theta1, theta2, deltaphi, q_rp, chi_1, chi_2, separation_at_20)
-    
+    try:
+        theta_tilde_new, omega_tilde_new = get_theta_Omega_tilde(theta1, theta2, deltaphi, q_rp, chi_1, chi_2, separation_at_20)
+    except:
+        theta_tilde_new = 0.0
+        omega_tilde_new = 0.0
+
     theta_tilde_new = np.nan_to_num(theta_tilde_new, nan=0.0)
     omega_tilde_new = np.nan_to_num(omega_tilde_new, nan=0.0)
 

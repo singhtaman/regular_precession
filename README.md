@@ -88,43 +88,49 @@ python example.py
 The `notebooks/` directory contains comprehensive Jupyter notebooks demonstrating various aspects of the regular precession model:
 
 - **`Amplitude.ipynb`**: Explores amplitude modulations in regular precessing signals
-- **`Phase-phi_p_and_delta_phi.ipynb`**: Analyzes phase evolution and precession effects
-- **`Modulation_L.ipynb`**: Studies orbital angular momentum modulations
 - **`Edge_on_systems.ipynb`**: Examines edge-on binary systems
+- **`example_time_domain.ipynb`**: Example time-domain precessing signals.
+- **`Modulation_L.ipynb`**: Studies orbital angular momentum modulations
+- **Mismatch analysis notebooks**: Calculates distinguishability metrics and shows results from our Monte Carlo studies.
+- **`Phase-phi_p_and_delta_phi.ipynb`**: Analyzes phase evolution and precession effects
 - **`Validations_PN_approx.ipynb`**: Validates the post-Newtonian approximations used
-- **Mismatch analysis notebooks**: Calculate distinguishability metrics and Monte Carlo studies
 
 ## Repository Structure
 
 ```
 regular_precession/
-├── LICENSE                       # MIT license file
-├── README.md                     # This file
-├── pyproject.toml               # Project configuration and dependencies
-├── requirements.txt             # Alternative dependency specification
-├── example.py                   # Simple example script for testing
-├── src/                         # Source code directory
-│   ├── regular_precession.py    # Main regular precession class
-│   ├── mismatch_n_SNR.py       # Mismatch and SNR calculations
-│   ├── systems_lib.py          # Binary system utilities
-│   └── MC_skyloc_binorient_plus_prec.py  # Monte Carlo simulations
-├── notebooks/                   # Jupyter notebooks with examples and analysis
-│   ├── Amplitude.ipynb          # Amplitude modulation analysis
-│   ├── Phase-phi_p_and_delta_phi.ipynb  # Phase evolution studies
-│   ├── Modulation_L.ipynb       # Orbital angular momentum modulations
-│   ├── Edge_on_systems.ipynb    # Edge-on binary analysis
-│   ├── Validations_PN_approx.ipynb  # PN approximation validation
-│   ├── optimized_mismatch_*.ipynb    # Mismatch contour studies
-│   ├── table_*.ipynb           # Monte Carlo fraction studies
-│   ├── figs/                   # Generated figures and plots
-│   └── saved_data/             # Cached computation results and data
-│       ├── *.pkl              # Pickled data files
-│       └── TACC_runs/         # High-performance computing results
-└── docs/                       # Documentation (Sphinx-generated)
-    ├── *.html                  # HTML documentation files
-    ├── *.rst                   # RestructuredText source files
-    ├── _static/                # Static assets (CSS, JS, images)
-    └── _modules/               # API documentation modules
+├── CITATION.cff                                        # Citation metadata (GitHub "Cite this repository" + Zenodo)
+├── LICENSE                                             # MIT license file
+├── README.md                                           # This file
+├── pyproject.toml                                      # Project configuration and dependencies
+├── requirements.txt                                    # Alternative dependency specification
+├── example.py                                          # Simple example script for testing
+├── src/                                                # Source code directory
+│   ├── IMRPhenomXPHM_comparison.py                     # Converts RP model parameters to IMRPhenomXPHM inputs
+│   ├── MC_skyloc_binorient_plus_prec.py                # For Monte Carlo simulations
+│   ├── mismatch_n_SNR.py                               # Mismatch and SNR calculations
+│   ├── rand_IMRPhenom_v_RP.py                          # Script to run for comparison between the two waveforms (IMRPhenomXPHM and RP)
+│   ├── regular_precession.py                           # Main regular precession class
+│   └── systems_lib.py                                  # Binary system utilities
+├── notebooks/                                          # Jupyter notebooks with examples and analysis
+│   ├── figs/                                           # Generated figures and plots
+│   ├── saved_data/                                     # Cached computation results and data
+│   │   ├── *.pkl                                       # Pickled data files
+│   │   └── TACC_runs/                                  # TACC computing scripts and results
+│   ├── Amplitude.ipynb                                 # Amplitude modulation analysis
+│   ├── Edge_on_systems.ipynb                           # Edge-on binary analysis
+│   ├── example_time_domain.ipynb                       # Precession signals in time domain (Fourier transformed)
+│   ├── IMRPhenomXPHM_Comparison*.ipynb                 # regular_precession waveform mismatches against IMRPhenomXPHM waveform mismatches
+│   ├── Modulation_L.ipynb                              # Orbital angular momentum modulations
+│   ├── optimized_mismatch_*.ipynb                      # Mismatch contour studies
+│   ├── Phase-phi_p_and_delta_phi.ipynb                 # Phase evolution studies
+│   ├── table_*.ipynb                                   # Monte Carlo fraction studies
+│   └── Validations_PN_approx.ipynb                     # PN approximation validation
+└── docs/                                               # Documentation (Sphinx-generated)
+    ├── *.html                                          # HTML documentation files
+    ├── *.rst                                           # RestructuredText source files
+    ├── _static/                                        # Static assets for documentation
+    └── _modules/                                       # API documentation modules
 ```
 
 
@@ -138,9 +144,7 @@ This project requires Python ≥ 3.9 and the following key dependencies:
 
 ### Installing LAL and PyCBC
 
-For installation guidance, we recommend Davide Gerosa's excellent [installation notes](https://davidegerosa.com/installlal/).
-
-#### Quick installation via conda (recommended):
+#### Quick installation via conda:
 ```bash
 conda install -c conda-forge lalsuite pycbc
 ```
@@ -152,31 +156,20 @@ pip install lalsuite pycbc
 
 ## Documentation
 
-Full API documentation is available in the `docs/` directory. You can build the documentation locally or view the generated HTML files:
+Full API documentation is available in the `docs/` directory and online at [singhtaman.github.io/regular_precession](https://singhtaman.github.io/regular_precession). You can build the documentation locally or view the generated HTML files:
 
-- **Online**: [singhtaman.github.io/regular_precession](https://singhtaman.github.io/regular_precession)
 - **Local HTML**: Open `docs/index.html` in your browser for the main documentation
 - **API Reference**: `docs/api.html` contains detailed API references
 - **Usage Guide**: `docs/usage.html` provides usage examples
 
-### Building Documentation Locally
-
-To rebuild the documentation after making changes:
-
-```bash
-./rebuild_docs.sh
-```
-
-Or manually with Sphinx:
-
-```bash
-cd docs
-sphinx-build -b html . _build/html
-```
-
 ## Citation
 
-If you use this code in your research, please cite:
+If you use this code in your research, please cite our paper (below) and the software release archived on Zenodo. Citation metadata for both is in [`CITATION.cff`](CITATION.cff); GitHub's **"Cite this repository"** button generates APA/BibTeX from it.
+
+<!-- After the first Zenodo release, add the DOI badge to the top of this README:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
+
+Paper:
 
 ```bibtex
 @article{Singh2024RegularPrecession,
