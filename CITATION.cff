@@ -1,16 +1,10 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software, please cite both the software (this repository)
-  and the accompanying paper listed under preferred-citation.
+  If you use this software, please cite both the software (this repository) and the accompanying paper listed under preferred-citation.
 type: software
 title: "regular_precession: Regular precession gravitational waveform model"
 abstract: >-
-  Python code and Jupyter notebooks supporting a post-Newtonian gravitational
-  waveform model for regularly precessing binary black holes, directly
-  parameterized by precession amplitude and frequency. Includes mismatch and
-  SNR calculations against non-precessing template banks, Monte Carlo studies
-  over sky locations and binary orientations, and comparisons with
-  IMRPhenomXPHM.
+  Python code and Jupyter notebooks supporting a post-Newtonian gravitational waveform model for regularly precessing binary black holes, directly parameterized by precession amplitude and frequency. Includes mismatch and SNR calculations against non-precessing template banks, Monte Carlo studies over sky locations and binary orientations, and comparisons with IMRPhenomXPHM.
 authors:
   - family-names: Singh
     given-names: Tamanjyot
@@ -28,8 +22,7 @@ keywords:
 preferred-citation:
   type: article
   title: >-
-    Detecting regular precession using a new gravitational waveform model
-    directly parameterized by both precession amplitude and frequency
+    Detecting regular precession using a new gravitational waveform model directly parameterized by both precession amplitude and frequency
   authors:
     - family-names: Singh
       given-names: Tamanjyot
