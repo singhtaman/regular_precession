@@ -3,6 +3,7 @@
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![arXiv](https://img.shields.io/badge/arXiv-2509.10628-b31b1b.svg)](https://arxiv.org/abs/2509.10628)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24787547.svg)](https://doi.org/10.5281/zenodo.24787547)
 
 ### Regular precession waveforms and their distinguishability from non-precessing signals
 
@@ -165,9 +166,6 @@ Full API documentation is available in the `docs/` directory and online at [sing
 ## Citation
 
 If you use this code in your research, please cite our paper (below) and the software release archived on Zenodo. Citation metadata for both is in [`CITATION.cff`](CITATION.cff); GitHub's **"Cite this repository"** button generates APA/BibTeX from it.
-
-<!-- After the first Zenodo release, add the DOI badge to the top of this README:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX) -->
 
 Paper:
 

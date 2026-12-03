@@ -9,6 +9,7 @@ authors:
   - family-names: Singh
     given-names: Tamanjyot
 version: 1.0.0
+doi: "10.5281/zenodo.24787547"
 date-released: "2026-12-03"
 license: MIT
 repository-code: "https://github.com/singhtaman/regular_precession"
